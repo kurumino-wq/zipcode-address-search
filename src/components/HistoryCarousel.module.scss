@@ -61,6 +61,8 @@
   height: 2.75rem;
   color: $color-text;
   border-radius: $radius-md;
+  // iOS がダブルタップでの拡大を待たず、タップをすぐクリックにする
+  touch-action: manipulation;
 
   &:disabled {
     cursor: default;
@@ -91,6 +93,7 @@
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 50%;
+  touch-action: manipulation;
 
   @include md {
     width: 1.5rem;

@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { Swiper as SwiperInstance } from 'swiper'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import 'swiper/css'
@@ -18,11 +18,20 @@ const RENDER_DISTANCE = 1
  *
  * スライドの移動（ドラッグ・スワイプ）は Swiper に任せ、戻る・進むボタンとページネーションは
  * 自前の <button> にした。端での無効化（disabled）や読み上げの文言を、確実に自分で管理するため。
+ *
+ * スライドが変わってから移動が終わるまで（Swiper の speed＝300ms）は、ボタンとページネーションを
+ * 受け付けない。iOS の Safari は同じボタンの素早い連続タップを落としたり遅らせたりして一定しないため、
+ * 途中の操作は数えない、と決めておく。
+ * Swiper の preventInteractionOnTransition は使わない。移動の終わりを transitionend で知るため、
+ * 画面が動かないまま終わった移動（指を置いてすぐ離した など）では止まったままになり、
+ * カルーセルが操作できなくなることがある。こちらは時間で区切るので、止まったままにはならない。
  */
 export function HistoryCarousel({ history }: Props) {
   const headingId = useId()
   const [swiper, setSwiper] = useState<SwiperInstance | null>(null)
   const [activeIndex, setActiveIndex] = useState(0)
+  /** この時刻（performance.now()）までは、ボタンとページネーションを受け付けない */
+  const lockedUntil = useRef(0)
   const slides = chunk(history, ITEMS_PER_SLIDE)
   const lastIndex = Math.max(slides.length - 1, 0)
   const current = Math.min(activeIndex, lastIndex)
@@ -36,6 +45,16 @@ export function HistoryCarousel({ history }: Props) {
   }, [newestId, swiper])
 
   if (history.length === 0) return null
+
+  const goTo = (index: number) => {
+    if (!swiper || performance.now() < lockedUntil.current) return
+    swiper.slideTo(index)
+  }
+
+  const handleSlideChange = (s: SwiperInstance) => {
+    setActiveIndex(s.activeIndex)
+    lockedUntil.current = performance.now() + (s.params.speed ?? 300)
+  }
 
   return (
     <section
@@ -53,7 +72,7 @@ export function HistoryCarousel({ history }: Props) {
           className={`${styles.nav} ${styles.prev}`}
           aria-label="前の履歴へ"
           disabled={current === 0}
-          onClick={() => swiper?.slideTo(current - 1)}
+          onClick={() => goTo(current - 1)}
         >
           <Chevron direction="left" />
         </button>
@@ -61,7 +80,7 @@ export function HistoryCarousel({ history }: Props) {
         <Swiper
           className={styles.swiper}
           onSwiper={setSwiper}
-          onSlideChange={(s) => setActiveIndex(s.activeIndex)}
+          onSlideChange={handleSlideChange}
           spaceBetween={24}
           slidesPerView={1}
           autoHeight
@@ -97,7 +116,7 @@ export function HistoryCarousel({ history }: Props) {
           className={`${styles.nav} ${styles.next}`}
           aria-label="次の履歴へ"
           disabled={current >= lastIndex}
-          onClick={() => swiper?.slideTo(current + 1)}
+          onClick={() => goTo(current + 1)}
         >
           <Chevron direction="right" />
         </button>
@@ -111,7 +130,7 @@ export function HistoryCarousel({ history }: Props) {
             className={styles.bullet}
             aria-label={`${index + 1} ページ目へ`}
             aria-current={index === current ? 'true' : undefined}
-            onClick={() => swiper?.slideTo(index)}
+            onClick={() => goTo(index)}
           />
         ))}
       </div>

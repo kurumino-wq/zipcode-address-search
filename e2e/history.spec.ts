@@ -1,4 +1,4 @@
-import { expect, fillHistory, historySection, swipe, test } from './support.ts'
+import { expect, fillHistory, historySection, settle, swipe, test } from './support.ts'
 
 const SEVEN = ['0790177', '0995612', '0996131', '0640941', '1006001', '6040941', '0285102']
 
@@ -20,6 +20,8 @@ const next = (page: import('@playwright/test').Page) =>
 async function expectPage(page: import('@playwright/test').Page, index: number) {
   await expect(bullets(page).nth(index)).toHaveAttribute('aria-current', 'true')
   await expect(slides(page).nth(index)).toHaveClass(/swiper-slide-active/)
+  // 移動が終わるまで待つ（移動の途中はボタンを受け付けない仕様なので、次の操作はそのあと）
+  await settle(page)
 }
 
 test('検索結果を 1 件＝1 カードで履歴に追加し、3 件ごとのスライドにする（新しい順）', async ({
@@ -68,7 +70,17 @@ test('768px を境に並び方が変わる（ブレイクポイント）', async
   await expect.poll(sameRow).toBe(true)
 })
 
-test('戻る・進むボタン：最初は戻るが無効、最後は進むが無効、ループしない', async ({ page }) => {
+test('戻る・進むボタン：最初は戻るが無効、最後は進むが無効、ループしない', async ({
+  page,
+  browserName,
+  isMobile,
+}) => {
+  // Playwright の iPhone のまね（WebKit + isMobile）は、同じ場所を 1 秒以内に続けてタップすると
+  // 2 回目を「ダブルタップ」とみなしてクリックを出さない。本物の iPhone では 0.7 秒あければ
+  // 毎回クリックになることを確かめたので、ここではテストの都合として、同じボタンを続けて押す前に間をあける
+  const beforeSameButtonAgain = () =>
+    browserName === 'webkit' && isMobile ? page.waitForTimeout(1000) : Promise.resolve()
+
   await fillHistory(page, SEVEN)
   await expect(prev(page)).toBeDisabled()
   await expect(next(page)).toBeEnabled()
@@ -77,6 +89,7 @@ test('戻る・進むボタン：最初は戻るが無効、最後は進むが�
   await expectPage(page, 1)
   await expect(prev(page)).toBeEnabled()
 
+  await beforeSameButtonAgain()
   await next(page).click()
   await expectPage(page, 2)
   await expect(next(page)).toBeDisabled()
@@ -84,9 +97,26 @@ test('戻る・進むボタン：最初は戻るが無効、最後は進むが�
 
   await prev(page).click()
   await expectPage(page, 1)
+  await beforeSameButtonAgain()
   await prev(page).click()
   await expectPage(page, 0)
   await expect(prev(page)).toBeDisabled()
+})
+
+test('移動の途中に戻る・進むを連打しても、1 枚ずつしか動かない', async ({ page }) => {
+  await fillHistory(page, SEVEN)
+  // iOS の連続タップの扱い（落とす・遅らせる）に左右されないよう、クリックは JS で直接送る
+  const press = () => next(page).evaluate((b: HTMLButtonElement) => b.click())
+  await press()
+  await page.waitForTimeout(50)
+  await press()
+  await page.waitForTimeout(50)
+  await press()
+  await expectPage(page, 1)
+
+  // 移動が終われば、また受け付ける
+  await press()
+  await expectPage(page, 2)
 })
 
 test('ページネーションをクリックすると、そのスライドに移動する', async ({ page }) => {

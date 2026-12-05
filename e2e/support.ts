@@ -127,7 +127,7 @@ export async function swipe(page: Page, direction: 'left' | 'right', isMobile: b
 }
 
 /** Swiper のスライドの移動（300ms）が終わるまで待つ。端で跳ね返るときも同じ */
-const settle = (page: Page) => page.waitForTimeout(400)
+export const settle = (page: Page) => page.waitForTimeout(400)
 
 /** 指定した数だけ検索して履歴を作る */
 export async function fillHistory(page: Page, zipcodes: string[]) {
