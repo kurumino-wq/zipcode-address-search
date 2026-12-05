@@ -1,0 +1,44 @@
+@use "./styles/tokens" as *;
+
+.page {
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: $space-10 $space-5 $space-16;
+
+  @include md {
+    max-width: 42rem;
+    padding-top: $space-16;
+  }
+}
+
+.header {
+  text-align: center;
+}
+
+.title {
+  font-weight: 400;
+  @include text($text-3xl);
+
+  @include md {
+    @include text($text-4xl);
+  }
+}
+
+.description {
+  margin-top: $space-8;
+  color: $color-text-muted;
+  @include text($text-xs);
+
+  @include md {
+    @include text($text-sm);
+  }
+}
+
+.result {
+  margin-top: $space-8;
+
+  &:not(:has(article)) {
+    margin-top: 0;
+  }
+}

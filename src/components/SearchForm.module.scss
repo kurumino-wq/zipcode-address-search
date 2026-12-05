@@ -1,0 +1,84 @@
+@use "../styles/tokens" as *;
+
+.form {
+  width: 100%;
+  margin-top: $space-8;
+}
+
+.row {
+  display: flex;
+  gap: $space-3;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 2.5rem;
+  padding-inline: $space-3;
+  // iOS の Safari は 16px 未満の入力欄をタップすると画面を拡大するので、スマホでも 16px にする
+  @include text($text-base);
+  background-color: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+
+  &::placeholder {
+    color: $color-placeholder;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 1px;
+    border-color: $color-primary;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: $color-error;
+  }
+}
+
+.button {
+  flex: none;
+  width: 5rem;
+  height: 2.5rem;
+  @include text($text-base);
+  color: $color-on-primary;
+  background-color: $color-primary;
+  border-radius: $radius-md;
+  transition: background-color 0.15s;
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-color: $color-primary-hover;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-focus;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background-color: $color-disabled;
+  }
+
+  &[aria-busy="true"] {
+    cursor: progress;
+  }
+
+  @include md {
+    width: 6rem;
+  }
+}
+
+.error {
+  margin-top: $space-4;
+  color: $color-error;
+  text-align: center;
+  @include text($text-sm);
+
+  // 読み上げのために要素は常に置いておき、空のときは余白だけなくす
+  &:empty {
+    margin-top: 0;
+  }
+}

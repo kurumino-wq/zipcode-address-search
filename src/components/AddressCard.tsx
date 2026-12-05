@@ -1,0 +1,29 @@
+import type { SearchRecord } from '../types'
+import styles from './AddressCard.module.scss'
+
+type Props = {
+  record: SearchRecord
+  /** result：検索結果（大きめ・白地に枠線）、history：検索履歴（小さめ・グレー地） */
+  variant: 'result' | 'history'
+}
+
+/** 1 回の検索の結果を 1 枚のカードで表示する（結果が複数あれば、区切り線で分けて全部並べる） */
+export function AddressCard({ record, variant }: Props) {
+  return (
+    <article className={`${styles.card} ${styles[variant]}`}>
+      <h3 className={styles.zipcode}>郵便番号: {record.zipcode}</h3>
+      <ul className={styles.addresses}>
+        {record.addresses.map((address) => {
+          const full = `${address.address1}${address.address2}${address.address3}`
+          const kana = `${address.kana1}${address.kana2}${address.kana3}`
+          return (
+            <li key={`${full}|${kana}`} className={styles.address}>
+              <p>住所: {full}</p>
+              <p className={styles.kana}>カナ: {kana}</p>
+            </li>
+          )
+        })}
+      </ul>
+    </article>
+  )
+}

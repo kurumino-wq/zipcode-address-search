@@ -1,0 +1,60 @@
+@use "../styles/tokens" as *;
+
+.card {
+  --card-gap: #{$space-3};
+  border-radius: $radius-lg;
+  overflow-wrap: anywhere;
+}
+
+.zipcode {
+  padding-bottom: var(--card-gap);
+  font-weight: 400;
+}
+
+.address {
+  padding-top: var(--card-gap);
+  border-top: 1px solid $color-divider;
+
+  & + & {
+    margin-top: var(--card-gap);
+  }
+}
+
+.kana {
+  line-height: 1.6;
+}
+
+// 検索結果：白地に枠線（見本 sample03）。結果は件数が多くても全部そのまま見せる
+.result {
+  padding: $space-4 $space-3;
+  background-color: $color-bg;
+  border: 1px solid $color-border;
+  @include text($text-sm);
+
+  @include md {
+    --card-gap: #{$space-4};
+    padding: $space-5;
+    @include text($text-base);
+  }
+
+  > .zipcode {
+    @include text($text-sm);
+
+    @include md {
+      @include text($text-lg);
+    }
+  }
+}
+
+// 検索履歴：グレー地（見本 sample08〜11）
+.history {
+  --card-gap: #{$space-2};
+  height: 100%;
+  padding: $space-3 $space-2;
+  background-color: $color-card;
+  @include text($text-xs);
+
+  > .zipcode {
+    @include text($text-xs);
+  }
+}
