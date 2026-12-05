@@ -1,3 +1,5 @@
+@use "sass:list";
+
 // デザインの尺度。文字サイズ・余白は Tailwind CSS の既定の尺度を借りている（Tailwind 本体は使わない）。
 // https://tailwindcss.com/docs/font-size / https://tailwindcss.com/docs/padding
 
@@ -13,7 +15,8 @@ $bp-md: 768px;
 // --- 文字サイズ（font-size / line-height） ---
 $text-xs: (0.75rem, 1rem);
 $text-sm: (0.875rem, 1.25rem);
-$text-base: (1rem, 1.5rem);
+$text-base-size: 1rem;
+$text-base: ($text-base-size, 1.5rem);
 $text-lg: (1.125rem, 1.75rem);
 $text-xl: (1.25rem, 1.75rem);
 $text-2xl: (1.5rem, 2rem);
@@ -21,8 +24,8 @@ $text-3xl: (1.875rem, 2.25rem);
 $text-4xl: (2.25rem, 2.5rem);
 
 @mixin text($size) {
-  font-size: nth($size, 1);
-  line-height: nth($size, 2);
+  font-size: list.nth($size, 1);
+  line-height: list.nth($size, 2);
 }
 
 // --- 余白（4px 刻み） ---
@@ -52,7 +55,7 @@ $color-placeholder: #757575;
 $color-primary: #0a6fd6;
 $color-primary-hover: #075bb0;
 $color-on-primary: #fff;
-$color-disabled: #8c8c8c;
+$color-disabled: #c4c4c4;
 $color-focus: #e08a00;
 $color-error: #d32f2f;
 $color-nav-disabled: #c4c4c4;

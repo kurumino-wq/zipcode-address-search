@@ -4,7 +4,11 @@
   width: 100%;
   max-width: 34rem;
   margin-inline: auto;
-  padding: $space-10 $space-5 $space-16;
+  padding: $space-10 $space-4 $space-16;
+
+  @media (min-width: 360px) {
+    padding-inline: $space-5;
+  }
 
   @include md {
     max-width: 42rem;
@@ -27,6 +31,9 @@
 
 .description {
   margin-top: $space-8;
+  // 狭い画面で「す。」だけが次の行に残らないように、行の長さをそろえ、文節で折り返す
+  text-wrap: balance;
+  word-break: auto-phrase;
   color: $color-text-muted;
   @include text($text-xs);
 

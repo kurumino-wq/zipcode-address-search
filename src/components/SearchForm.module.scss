@@ -7,22 +7,38 @@
 
 .row {
   display: flex;
-  gap: $space-3;
+  gap: $space-2;
+
+  @include md {
+    gap: $space-3;
+  }
 }
 
 .input {
   flex: 1;
   min-width: 0;
   height: 2.5rem;
-  padding-inline: $space-3;
+  padding-inline: $space-2;
+
+  @include md {
+    padding-inline: $space-3;
+  }
+
   // iOS の Safari は 16px 未満の入力欄をタップすると画面を拡大するので、スマホでも 16px にする
   @include text($text-base);
   background-color: $color-bg;
   border: 1px solid $color-border;
   border-radius: $radius-md;
 
+  // 入力する文字は 16px のまま、プレースホルダーだけ画面幅に合わせて小さくし、狭い画面でも全文が見えるようにする
+  // （iOS の拡大は入力欄の font-size で決まるので、プレースホルダーを小さくしても拡大されない）
   &::placeholder {
     color: $color-placeholder;
+    font-size: clamp(0.75rem, 3.6vw, 0.875rem);
+
+    @include md {
+      font-size: $text-base-size;
+    }
   }
 
   &:focus-visible {
@@ -38,7 +54,7 @@
 
 .button {
   flex: none;
-  width: 5rem;
+  width: 4.5rem;
   height: 2.5rem;
   @include text($text-base);
   color: $color-on-primary;
