@@ -1,0 +1,106 @@
+@use "../styles/tokens" as *;
+
+.history {
+  margin-top: $space-12;
+}
+
+.heading {
+  font-weight: 400;
+  text-align: center;
+  @include text($text-xl);
+
+  @include md {
+    @include text($text-2xl);
+  }
+}
+
+// [戻る] [スライド] [進む] の 3 列。ボタンは左右の余白に置く（見本 sample10・11）
+.viewport {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) 1.5rem;
+  gap: $space-1;
+  align-items: center;
+  margin-top: $space-5;
+  // スマホでは左右の余白にはみ出して、カードの幅を確保する
+  margin-inline: -$space-4;
+
+  @include md {
+    grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
+    gap: $space-2;
+    margin-inline: -$space-12;
+  }
+}
+
+.swiper {
+  width: 100%;
+  min-width: 0;
+}
+
+// 1 スライド＝3 枚。スマホは縦に 1 列、PC（768px〜）は横に 1 行
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-3;
+
+  @include md {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $space-4;
+    // 同じ行のカードは高さをそろえる
+    align-items: stretch;
+  }
+}
+
+.cardItem {
+  min-width: 0;
+}
+
+.nav {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 3rem;
+  color: $color-text;
+  border-radius: $radius-md;
+
+  &:disabled {
+    cursor: default;
+    color: $color-nav-disabled;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 1px;
+  }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: $space-1;
+  margin-top: $space-4;
+}
+
+// クリックしやすいよう、ボタンは 24px 角にして、中に小さな丸を描く
+.bullet {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+
+  &::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: $color-bullet;
+    border-radius: 50%;
+  }
+
+  &[aria-current="true"]::before {
+    background-color: $color-text;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+  }
+}

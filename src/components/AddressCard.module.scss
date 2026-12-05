@@ -58,3 +58,16 @@
     @include text($text-xs);
   }
 }
+
+// 履歴のカードは、結果が多い郵便番号（最大 66 件）でカルーセルが極端に伸びないよう、
+// 住所のリストの高さに上限を付けて中をスクロールさせる（3 件分ほど）
+.history > .addresses[tabindex] {
+  max-height: 15rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+}

@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 import { ERROR_MESSAGES } from './lib/postalCode'
@@ -126,5 +126,47 @@ describe('App（画面）', () => {
     await user.click(button)
     await screen.findByText(ERROR_MESSAGES.notFound)
     expect(within(resultSection).queryByRole('article')).not.toBeInTheDocument()
+  })
+})
+
+describe('App（検索履歴）', () => {
+  it('検索に成功するたびに履歴の先頭に追加し、localStorage に保存する', async () => {
+    const { user, input, button } = setup()
+    expect(screen.queryByRole('heading', { name: '検索履歴' })).not.toBeInTheDocument()
+
+    await user.type(input, '0640941')
+    await user.click(button)
+    await screen.findByRole('heading', { name: '検索履歴' })
+
+    await user.clear(input)
+    await user.type(input, '0790177')
+    await user.click(button)
+    const history = screen.getByRole('region', { name: '検索履歴' })
+    await within(history).findByText('郵便番号: 0790177')
+    const headings = within(history).getAllByRole('heading', { level: 3 })
+    expect(headings.map((h) => h.textContent)).toEqual(['郵便番号: 0790177', '郵便番号: 0640941'])
+
+    const saved = JSON.parse(localStorage.getItem('zipcode-search:history:v1') ?? '[]')
+    expect(saved.map((e: { zipcode: string }) => e.zipcode)).toEqual(['0790177', '0640941'])
+  })
+
+  it('エラーのときは履歴に追加しない', async () => {
+    const { user, input, button } = setup()
+    await user.type(input, '9999999')
+    await user.click(button)
+    await screen.findByText(ERROR_MESSAGES.notFound)
+    expect(screen.queryByRole('heading', { name: '検索履歴' })).not.toBeInTheDocument()
+  })
+
+  it('リロードしても履歴が残る', async () => {
+    const first = setup()
+    await first.user.type(first.input, '0640941')
+    await first.user.click(first.button)
+    await screen.findByRole('heading', { name: '検索履歴' })
+    cleanup()
+
+    render(<App search={createFixtureSearch()} />)
+    const history = screen.getByRole('region', { name: '検索履歴' })
+    expect(within(history).getByText('郵便番号: 0640941')).toBeInTheDocument()
   })
 })

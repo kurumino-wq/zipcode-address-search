@@ -1,8 +1,10 @@
 import styles from './App.module.scss'
 import { searchZipcloud } from './api/zipcloud'
 import { AddressCard } from './components/AddressCard'
+import { HistoryCarousel } from './components/HistoryCarousel'
 import { SearchForm } from './components/SearchForm'
 import { usePostalCodeSearch } from './hooks/usePostalCodeSearch'
+import { useSearchHistory } from './hooks/useSearchHistory'
 import type { SearchFn } from './types'
 
 type Props = {
@@ -11,8 +13,10 @@ type Props = {
 }
 
 function App({ search = searchZipcloud }: Props) {
+  const { history, add } = useSearchHistory()
   const { value, setValue, submit, error, result, isSearching, canSubmit } = usePostalCodeSearch({
     search,
+    onSuccess: add,
   })
 
   return (
@@ -43,6 +47,8 @@ function App({ search = searchZipcloud }: Props) {
         </h2>
         {result && <AddressCard record={result} variant="result" />}
       </section>
+
+      <HistoryCarousel history={history} />
     </main>
   )
 }
