@@ -7,10 +7,10 @@
 
 ## 動作環境
 
-| ツール  | バージョン                                 |
-| ------- | ------------------------------------------ |
-| Node.js | 22 系（[`.nvmrc`](.nvmrc)）                |
-| bun     | 1.4 系（パッケージ管理・スクリプトの実行） |
+| ツール  | バージョン                                                                    |
+| ------- | ----------------------------------------------------------------------------- |
+| Node.js | 22.23.4（[`.nvmrc`](.nvmrc)）                                                 |
+| bun     | 1.4.4（`package.json` の `packageManager`。パッケージ管理・スクリプトの実行） |
 
 ## セットアップ
 
@@ -20,7 +20,7 @@ nvm install
 nvm use
 
 # 2. bun を入れていない場合（https://bun.sh）
-curl -fsSL https://bun.sh/install | bash
+curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.4"
 
 # 3. 依存パッケージを入れる
 bun install
