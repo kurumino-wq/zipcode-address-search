@@ -1,11 +1,17 @@
+import { lazy, Suspense } from 'react'
 import styles from './App.module.scss'
 import { searchZipcloud } from './api/zipcloud'
 import { AddressCard } from './components/AddressCard'
-import { HistoryCarousel } from './components/HistoryCarousel'
 import { SearchForm } from './components/SearchForm'
 import { usePostalCodeSearch } from './hooks/usePostalCodeSearch'
 import { useSearchHistory } from './hooks/useSearchHistory'
 import type { SearchFn } from './types'
+
+// 検索履歴のカルーセル（Swiper を含む）は、履歴があるときだけ読み込む（最初の JS を小さくする）
+const loadHistoryCarousel = () => import('./components/HistoryCarousel')
+const HistoryCarousel = lazy(() =>
+  loadHistoryCarousel().then((m) => ({ default: m.HistoryCarousel })),
+)
 
 type Props = {
   /** 住所の検索（テストではモックを渡す） */
@@ -34,7 +40,11 @@ function App({ search = searchZipcloud }: Props) {
 
       <SearchForm
         value={value}
-        onChange={setValue}
+        onChange={(next) => {
+          // 最初の検索の前に、カルーセルを先に読み込んでおく
+          void loadHistoryCarousel()
+          setValue(next)
+        }}
         onSubmit={() => void submit()}
         canSubmit={canSubmit}
         isSearching={isSearching}
@@ -48,7 +58,11 @@ function App({ search = searchZipcloud }: Props) {
         {result && <AddressCard record={result} variant="result" />}
       </section>
 
-      <HistoryCarousel history={history} />
+      {history.length > 0 && (
+        <Suspense fallback={null}>
+          <HistoryCarousel history={history} />
+        </Suspense>
+      )}
     </main>
   )
 }

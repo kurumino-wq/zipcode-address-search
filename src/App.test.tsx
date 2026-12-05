@@ -166,7 +166,7 @@ describe('App（検索履歴）', () => {
     cleanup()
 
     render(<App search={createFixtureSearch()} />)
-    const history = screen.getByRole('region', { name: '検索履歴' })
+    const history = await screen.findByRole('region', { name: '検索履歴' })
     expect(within(history).getByText('郵便番号: 0640941')).toBeInTheDocument()
   })
 })

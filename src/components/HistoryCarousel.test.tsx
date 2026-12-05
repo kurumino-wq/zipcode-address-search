@@ -28,10 +28,20 @@ describe('HistoryCarousel', () => {
     render(<HistoryCarousel history={makeHistory(7)} />)
     expect(screen.getByRole('heading', { level: 2, name: '検索履歴' })).toBeInTheDocument()
     expect(slides()).toHaveLength(3)
-    const [first, , last] = slides()
+    const [first, second] = slides()
     expect(within(first as HTMLElement).getAllByRole('article', { hidden: true })).toHaveLength(3)
-    expect(within(last as HTMLElement).getAllByRole('article', { hidden: true })).toHaveLength(1)
+    expect(within(second as HTMLElement).getAllByRole('article', { hidden: true })).toHaveLength(3)
     expect(slides().map((s) => s.getAttribute('aria-label'))).toEqual(['1 / 3', '2 / 3', '3 / 3'])
+  })
+
+  it('中身を描くのは表示中のスライドと前後 1 枚だけ（移動すると描き直す）', async () => {
+    const user = userEvent.setup()
+    render(<HistoryCarousel history={makeHistory(12)} />)
+    const counts = () =>
+      slides().map((s) => within(s).queryAllByRole('article', { hidden: true }).length)
+    expect(counts()).toEqual([3, 3, 0, 0])
+    await user.click(bullets()[3] as HTMLElement)
+    expect(counts()).toEqual([0, 0, 3, 3])
   })
 
   it('新しい順に並べる', () => {

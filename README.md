@@ -14,7 +14,7 @@
 | Node.js | 22.23.4（[`.nvmrc`](.nvmrc)）                                                 |
 | bun     | 1.4.4（`package.json` の `packageManager`。パッケージ管理・スクリプトの実行） |
 
-動作を確かめたブラウザ：Chrome・Safari（PC）、Android の Chrome・iOS の Safari（Playwright と Chrome の開発者ツールの端末の再現）。
+動作を確かめたブラウザ：Chrome（PC）、WebKit（Safari のエンジン。Playwright）、Android の Chrome・iOS の Safari の再現（Playwright の端末エミュレーション）。
 
 ## セットアップ
 
@@ -87,12 +87,12 @@ zipcloud に負荷をかけずに、どの郵便番号でも手で試せるよ�
 
 ## 品質
 
-| 項目                                 | 結果                                                                 |
-| ------------------------------------ | -------------------------------------------------------------------- |
-| Lighthouse（モバイル・デスクトップ） | Performance・Accessibility・Best Practices・SEO すべて 100           |
-| W3C Nu HTML Checker                  | エラー 0・警告 0（ビルド後の HTML と、検索後の DOM）                 |
-| axe-core                             | 違反 0（WCAG 2.2 AA）                                                |
-| テスト                               | Vitest 130 件（カバレッジ 行 100%）、Playwright 114 件（4 ブラウザ） |
+| 項目                                 | 結果                                                                                                              |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| Lighthouse（モバイル・デスクトップ） | Performance・Accessibility・Best Practices・SEO すべて 100（3 回の中央値。履歴 30 件の状態でも中央値 100、CLS 0） |
+| W3C Nu HTML Checker                  | エラー 0・警告 0（ビルド後の HTML と、検索後の DOM）                                                              |
+| axe-core                             | 違反 0（WCAG 2.2 AA）                                                                                             |
+| テスト                               | Vitest 131 件（カバレッジ 行 100%）、Playwright 114 件（4 ブラウザ）                                              |
 
 計測の方法と生の数値は [`docs/strategy/quality.md`](docs/strategy/quality.md)。
 

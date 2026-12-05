@@ -10,6 +10,9 @@ type Props = {
   history: HistoryEntry[]
 }
 
+/** 中身を描くスライドの範囲（表示中から前後いくつまでか） */
+const RENDER_DISTANCE = 1
+
 /**
  * 検索履歴のカルーセル。3 件で 1 スライド（PC は横に 3 枚、スマホは縦に 3 枚）。
  *
@@ -75,13 +78,16 @@ export function HistoryCarousel({ history }: Props) {
               aria-hidden={slideIndex !== current || undefined}
               inert={slideIndex !== current || undefined}
             >
-              <ul className={styles.cards}>
-                {entries.map((entry) => (
-                  <li key={entry.id} className={styles.cardItem}>
-                    <AddressCard record={entry} variant="history" />
-                  </li>
-                ))}
-              </ul>
+              {/* 表示中のスライドと、その前後だけ中身を描く（履歴が多いときに最初の表示を軽くする） */}
+              {Math.abs(slideIndex - current) <= RENDER_DISTANCE ? (
+                <ul className={styles.cards}>
+                  {entries.map((entry) => (
+                    <li key={entry.id} className={styles.cardItem}>
+                      <AddressCard record={entry} variant="history" />
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </SwiperSlide>
           ))}
         </Swiper>

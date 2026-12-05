@@ -19,7 +19,7 @@ export default defineConfig({
     { name: 'Mobile Safari', use: { ...devices['iPhone 15'] } },
   ],
   webServer: {
-    command: `bun run build && bun run preview --port ${PORT} --strictPort`,
+    command: `bun run build && bun run preview --port ${PORT} --strictPort --bypass-lock`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
