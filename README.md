@@ -3,7 +3,7 @@
 郵便番号を入力して住所を検索する SPA です（フロントエンドの採用課題）。
 住所の検索には [zipcloud の郵便番号検索 API](https://zipcloud.ibsnet.co.jp/doc/api) を使っています。
 
-> 作成中です。段取りと判断の記録は [`docs/strategy/`](docs/strategy/) にあります。
+> 段取りと判断の記録は [`docs/strategy/`](docs/strategy/)、テスト・Lighthouse・W3C の結果は [`docs/strategy/quality.md`](docs/strategy/quality.md) にあります。
 
 ## 動作環境
 
