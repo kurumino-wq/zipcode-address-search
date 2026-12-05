@@ -1,0 +1,666 @@
+{
+  "message": null,
+  "results": [
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日明河原",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｱｹｶﾞﾜﾗ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日一番割",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｲﾁﾊﾞﾝﾜﾘ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日壱屋敷",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｲﾁﾔｼｷ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日一本松",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｲｯﾎﾟﾝﾏﾂ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日稲荷",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｲﾅﾘ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日杁前",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｲﾘﾏｴ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日午",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｳﾏ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日落合",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｵﾁｱｲ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日上丑",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｶﾐｳｼ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日上川畑",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｶﾐｶﾜﾊﾞﾀ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日上河原",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｶﾐｶﾞﾜﾗ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日上須ケ田",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｶﾐｽｶﾀ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日上高畑",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｶﾐﾀｶﾊﾞﾀ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日上堤クロ",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｶﾐﾂﾂﾐｸﾛ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日上中割",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｶﾐﾅｶﾜﾘ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日河原",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｶﾜﾗ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日桑",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｸﾜ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日郷裏",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｺﾞｳｳﾗ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日郷前",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｺﾞｳﾏｴ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日小塚西",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｺﾂﾞｶﾆｼ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日小塚南",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｺﾂﾞｶﾐﾅﾐ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日小松生",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｺﾏﾂﾊﾞｴ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日三番割",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｻﾝﾊﾞﾝﾜﾘ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日下丑",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｼﾓｳｼ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日下河原",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｼﾓｶﾞﾜﾗ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日下堤クロ",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｼﾓﾂﾂﾐｸﾛ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日下中割",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｼﾓﾅｶﾜﾘ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日定ノ割",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｼﾞｮｳﾉﾜﾘ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日新田畑",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｼﾝﾃﾞﾝﾊﾞﾀ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日新堀",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｼﾝﾎﾞﾘ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日新堀北",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｼﾝﾎﾞﾘｷﾀ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日須ケ田",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｽｶﾀ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日須ケ畑",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋｽｶﾊﾞﾀ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日大河戸",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾀｲｺｳﾄﾞ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日高畑",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾀｶﾊﾞﾀ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日堤クロ",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾂﾂﾐｸﾛ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日寺廻り",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾃﾗﾏﾜﾘ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日樋",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾄｲ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日酉",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾄﾘ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日中河原",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾅｶｶﾞﾜﾗ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日長畑",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾅｶﾞﾊﾀ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日西須ケ畑",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾆｼｽｶﾊﾞﾀ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日西牧前",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾆｼﾏｷﾏｴ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日西牧南",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾆｼﾏｷﾐﾅﾐ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日西余部",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾆｼﾖﾍﾞ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日二番割",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾆﾊﾞﾝﾜﾘ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日弐屋敷",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾆﾔｼｷ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日野方",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾉｶﾀ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日八幡",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾊﾁﾏﾝ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日八幡裏",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾊﾁﾏﾝｳﾗ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日八幡前",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾊﾁﾏﾝﾏｴ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日八幡南",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾊﾁﾏﾝﾐﾅﾐ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日東小塚",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾋｶﾞｼｺﾂﾞｶ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日東須ケ畑",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾋｶﾞｼｽｶﾊﾞﾀ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日東出",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾋｶﾞｼﾃﾞ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日二ツ池",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾌﾀﾂｲｹ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日振形",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾌﾘｶﾀ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日堀田",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾎﾘﾀ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日宮越",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾐﾔｺｼ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日宮重",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾐﾔｼｹﾞ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日宮重町",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾐﾔｼｹﾞﾏﾁ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日向河原",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾑｺｳｶﾞﾜﾗ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日屋敷",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾔｼｷ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日夢の森",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾕﾒﾉﾓﾘ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日四番割",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾖﾝﾊﾞﾝﾜﾘ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    },
+    {
+      "address1": "愛知県",
+      "address2": "清須市",
+      "address3": "春日蓮花寺前",
+      "kana1": "ｱｲﾁｹﾝ",
+      "kana2": "ｷﾖｽｼ",
+      "kana3": "ﾊﾙﾋﾚﾝｹﾞｼﾞﾏｴ",
+      "prefcode": "23",
+      "zipcode": "4520961"
+    }
+  ],
+  "status": 200
+}

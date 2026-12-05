@@ -1,0 +1,16 @@
+{
+  "message": null,
+  "results": [
+    {
+      "address1": "東京都",
+      "address2": "千代田区",
+      "address3": "霞が関霞が関ビル　１階",
+      "kana1": "ﾄｳｷｮｳﾄ",
+      "kana2": "ﾁﾖﾀﾞｸ",
+      "kana3": "ｶｽﾐｶﾞｾｷｶｽﾐｶﾞｾｷﾋﾞﾙ1ｶｲ",
+      "prefcode": "13",
+      "zipcode": "1006001"
+    }
+  ],
+  "status": 200
+}

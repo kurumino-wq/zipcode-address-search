@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:mock": "VITE_ZIPCLOUD_API_URL=/mock-zipcloud/api/search vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b",
@@ -14,7 +15,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "import:ken-all": "bun scripts/import-ken-all.ts",
+    "fetch:fixtures": "bun scripts/fetch-fixtures.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -1,0 +1,26 @@
+{
+  "message": null,
+  "results": [
+    {
+      "address1": "北海道",
+      "address2": "紋別市",
+      "address3": "一本松",
+      "kana1": "ﾎｯｶｲﾄﾞｳ",
+      "kana2": "ﾓﾝﾍﾞﾂｼ",
+      "kana3": "ｲｯﾎﾟﾝﾏﾂ",
+      "prefcode": "1",
+      "zipcode": "0996131"
+    },
+    {
+      "address1": "北海道",
+      "address2": "紋別市",
+      "address3": "八十士",
+      "kana1": "ﾎｯｶｲﾄﾞｳ",
+      "kana2": "ﾓﾝﾍﾞﾂｼ",
+      "kana3": "ﾔｿｼ",
+      "prefcode": "1",
+      "zipcode": "0996131"
+    }
+  ],
+  "status": 200
+}

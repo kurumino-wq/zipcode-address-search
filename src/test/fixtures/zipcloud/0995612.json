@@ -1,0 +1,26 @@
+{
+  "message": null,
+  "results": [
+    {
+      "address1": "北海道",
+      "address2": "紋別郡滝上町",
+      "address3": "白鳥",
+      "kana1": "ﾎｯｶｲﾄﾞｳ",
+      "kana2": "ﾓﾝﾍﾞﾂｸﾞﾝﾀｷﾉｳｴﾁｮｳ",
+      "kana3": "ｼﾗﾄﾘ",
+      "prefcode": "1",
+      "zipcode": "0995612"
+    },
+    {
+      "address1": "北海道",
+      "address2": "紋別郡滝上町",
+      "address3": "第２区",
+      "kana1": "ﾎｯｶｲﾄﾞｳ",
+      "kana2": "ﾓﾝﾍﾞﾂｸﾞﾝﾀｷﾉｳｴﾁｮｳ",
+      "kana3": "ﾀﾞｲ2ｸ",
+      "prefcode": "1",
+      "zipcode": "0995612"
+    }
+  ],
+  "status": 200
+}

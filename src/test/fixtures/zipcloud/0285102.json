@@ -1,0 +1,16 @@
+{
+  "message": null,
+  "results": [
+    {
+      "address1": "岩手県",
+      "address2": "岩手郡葛巻町",
+      "address3": "葛巻",
+      "kana1": "ｲﾜﾃｹﾝ",
+      "kana2": "ｲﾜﾃｸﾞﾝｸｽﾞﾏｷﾏﾁ",
+      "kana3": "ｸｽﾞﾏｷ",
+      "prefcode": "3",
+      "zipcode": "0285102"
+    }
+  ],
+  "status": 200
+}

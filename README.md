@@ -31,20 +31,34 @@ bun run dev
 
 ## コマンド
 
-| コマンド                | 内容                                                 |
-| ----------------------- | ---------------------------------------------------- |
-| `bun run dev`           | 開発サーバー                                         |
-| `bun run build`         | 型チェック＋本番ビルド（`dist/`）                    |
-| `bun run preview`       | 本番ビルドの確認用サーバー                           |
-| `bun run lint`          | Biome（リンター＋フォーマッターのチェック）          |
-| `bun run lint:fix`      | Biome で自動修正                                     |
-| `bun run typecheck`     | TypeScript の型チェック                              |
-| `bun run test`          | Vitest（単体・コンポーネントのテスト）               |
-| `bun run test:coverage` | Vitest＋カバレッジ                                   |
-| `bun run test:e2e`      | Playwright（Chromium・WebKit・Pixel・iPhone の再現） |
+| コマンド                       | 内容                                                                        |
+| ------------------------------ | --------------------------------------------------------------------------- |
+| `bun run dev`                  | 開発サーバー（本物の zipcloud API を使う）                                  |
+| `bun run dev:mock`             | 開発サーバー（ローカルのモック API を使う。下の「ローカルのデータで試す」） |
+| `bun run build`                | 型チェック＋本番ビルド（`dist/`）                                           |
+| `bun run preview`              | 本番ビルドの確認用サーバー                                                  |
+| `bun run lint`                 | Biome（リンター＋フォーマッターのチェック）                                 |
+| `bun run lint:fix`             | Biome で自動修正                                                            |
+| `bun run typecheck`            | TypeScript の型チェック                                                     |
+| `bun run test`                 | Vitest（単体・コンポーネントのテスト）                                      |
+| `bun run test:coverage`        | Vitest＋カバレッジ                                                          |
+| `bun run test:e2e`             | Playwright（Chromium・WebKit・Pixel・iPhone の再現）                        |
+| `bun run import:ken-all <zip>` | KEN_ALL を取り込んでモック API 用のデータを作る                             |
+| `bun run fetch:fixtures`       | テスト用のフィクスチャを本物の API から取り直す（ふだんは使わない）         |
 
 > `bun test` は bun 独自のテストランナーなので使いません。必ず `bun run test` を使ってください。
 > Playwright のブラウザは初回だけ `bunx playwright install chromium webkit` で入れてください。
+
+## ローカルのデータで試す（任意）
+
+zipcloud に負荷をかけずに、どの郵便番号でも手で試せるようにしています。
+
+1. 日本郵便の [郵便番号データ（全国一括）](https://www.post.japanpost.jp/zipcode/download.html) から `ken_all.zip` をダウンロード
+2. `bun run import:ken-all path/to/ken_all.zip`（`.local-data/zipcodes.json` ができる。git には入れない）
+3. `bun run dev:mock`
+
+テスト（Vitest・Playwright）は、本物の API から一度だけ取得したフィクスチャ（`src/test/fixtures/zipcloud/`）を使うので、API は呼びません。
+詳しくは [`docs/strategy/local-data.md`](docs/strategy/local-data.md)。
 
 ## 技術構成
 
