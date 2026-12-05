@@ -1,0 +1,38 @@
+// デザインの尺度。文字サイズ・余白は Tailwind CSS の既定の尺度を借りている（Tailwind 本体は使わない）。
+// https://tailwindcss.com/docs/font-size / https://tailwindcss.com/docs/padding
+
+// --- ブレイクポイント（課題の指定） ---
+$bp-md: 768px;
+
+@mixin md {
+  @media (min-width: $bp-md) {
+    @content;
+  }
+}
+
+// --- 文字サイズ（font-size / line-height） ---
+$text-xs: (0.75rem, 1rem);
+$text-sm: (0.875rem, 1.25rem);
+$text-base: (1rem, 1.5rem);
+$text-lg: (1.125rem, 1.75rem);
+$text-xl: (1.25rem, 1.75rem);
+$text-2xl: (1.5rem, 2rem);
+$text-3xl: (1.875rem, 2.25rem);
+$text-4xl: (2.25rem, 2.5rem);
+
+@mixin text($size) {
+  font-size: nth($size, 1);
+  line-height: nth($size, 2);
+}
+
+// --- 余白（4px 刻み） ---
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.25rem;
+$space-6: 1.5rem;
+$space-8: 2rem;
+$space-10: 2.5rem;
+$space-12: 3rem;
+$space-16: 4rem;

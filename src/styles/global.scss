@@ -1,0 +1,15 @@
+@use "reset";
+@use "tokens" as *;
+
+:root {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP",
+    Meiryo,
+    sans-serif;
+  color: #333;
+  background-color: #fff;
+}
