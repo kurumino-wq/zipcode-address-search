@@ -58,7 +58,7 @@
   display: grid;
   place-items: center;
   width: 100%;
-  height: 3rem;
+  height: 2.75rem;
   color: $color-text;
   border-radius: $radius-md;
 
@@ -76,17 +76,26 @@
 .pagination {
   display: flex;
   justify-content: center;
-  gap: $space-1;
-  margin-top: $space-4;
+  margin-top: $space-2;
+
+  @include md {
+    gap: $space-1;
+    margin-top: $space-4;
+  }
 }
 
-// クリックしやすいよう、ボタンは 24px 角にして、中に小さな丸を描く
+// 見た目は 8px の丸のまま、押せる範囲を広くする（スマホは 44px 角＝指で押しやすい大きさ、PC は 24px 角）
 .bullet {
   display: grid;
   place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
+
+  @include md {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
 
   &::before {
     content: "";
