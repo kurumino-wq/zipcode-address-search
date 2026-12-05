@@ -18,7 +18,22 @@ const prev = () => screen.getByRole('button', { name: '前の履歴へ' })
 const next = () => screen.getByRole('button', { name: '次の履歴へ' })
 const bullets = () => screen.getAllByRole('button', { name: /ページ目へ/ })
 
+/** 移動の途中（300ms）はボタンを受け付けないので、時計を進めて移動を終わらせる */
+let now = 0
+const finishMove = () => {
+  now += 1000
+}
+
 describe('HistoryCarousel', () => {
+  beforeEach(() => {
+    now = 0
+    vi.spyOn(performance, 'now').mockImplementation(() => now)
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
   it('履歴がなければ何も出さない', () => {
     const { container } = render(<HistoryCarousel history={[]} />)
     expect(container).toBeEmptyDOMElement()
@@ -76,12 +91,34 @@ describe('HistoryCarousel', () => {
     expect(bullets()[1]).toHaveAttribute('aria-current', 'true')
     expect(prev()).toBeEnabled()
 
+    finishMove()
     await user.click(bullets()[2] as HTMLElement)
     expect(bullets()[2]).toHaveAttribute('aria-current', 'true')
     expect(next()).toBeDisabled()
 
+    finishMove()
     await user.click(prev())
     expect(bullets()[1]).toHaveAttribute('aria-current', 'true')
+  })
+
+  it('移動の途中（300ms）は、戻る・進む・ページネーションを受け付けない', async () => {
+    const user = userEvent.setup()
+    render(<HistoryCarousel history={makeHistory(10)} />)
+
+    await user.click(next())
+    expect(bullets()[1]).toHaveAttribute('aria-current', 'true')
+
+    // 連打しても、移動の途中は数えない
+    now += 299
+    await user.click(next())
+    await user.click(bullets()[3] as HTMLElement)
+    await user.click(prev())
+    expect(bullets()[1]).toHaveAttribute('aria-current', 'true')
+
+    // 移動が終われば、また受け付ける
+    now += 1
+    await user.click(next())
+    expect(bullets()[2]).toHaveAttribute('aria-current', 'true')
   })
 
   it('見えていないスライドは読み上げ・フォーカスの対象から外す', async () => {
