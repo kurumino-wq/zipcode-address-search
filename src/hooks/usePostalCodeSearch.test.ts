@@ -92,6 +92,19 @@ describe('usePostalCodeSearch', () => {
     expect(onSuccess).not.toHaveBeenCalled()
   })
 
+  it('検索関数が例外を投げても「エラーが発生しました。」にして検索中を解除する', async () => {
+    const { result, onSuccess } = setup(
+      vi.fn<SearchFn>(async () => {
+        throw new Error('boom')
+      }),
+    )
+    act(() => result.current.setValue('0640941'))
+    await act(() => result.current.submit())
+    expect(result.current.isSearching).toBe(false)
+    expect(result.current.error).toBe(ERROR_MESSAGES.unknown)
+    expect(onSuccess).not.toHaveBeenCalled()
+  })
+
   it('検索中は isSearching が true', async () => {
     const d = deferred<SearchOutcome>()
     const { result } = setup(vi.fn<SearchFn>(() => d.promise))

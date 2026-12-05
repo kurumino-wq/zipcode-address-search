@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { clampPostalCodeInput, ERROR_MESSAGES, validatePostalCode } from '../lib/postalCode'
-import type { SearchFn, SearchRecord } from '../types'
+import type { SearchFn, SearchOutcome, SearchRecord } from '../types'
 
 type Options = {
   /** 住所を検索する関数（本番は zipcloud、テストではモックを渡す） */
@@ -61,7 +61,13 @@ export function usePostalCodeSearch({ search, onSuccess }: Options) {
     setError(null)
     setResult(null)
 
-    const outcome = await searchRef.current(validation.zipcode, { signal: controller.signal })
+    let outcome: SearchOutcome
+    try {
+      outcome = await searchRef.current(validation.zipcode, { signal: controller.signal })
+    } catch {
+      // 検索関数は例外を投げない約束だが、念のため「その他のエラー」として扱い、検索中のまま固まらないようにする
+      outcome = { ok: false, error: 'unknown' }
+    }
     // 後から別の検索が始まっていたら、この結果は捨てる
     if (controller.signal.aborted) return
 
